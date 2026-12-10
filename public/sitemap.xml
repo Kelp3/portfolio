@@ -11,6 +11,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>/about-us</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>/main-services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -21,7 +26,27 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>/about-us</loc>
+    <loc>/services/cybersecurity-strategy-and-roadmap-development</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>/services/security-audits-and-assessments</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>/services/cybersecurity-awareness-training</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>/services/mobile-device-management</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>/services/data-encryption-and-privacy-compliance</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

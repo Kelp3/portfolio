@@ -5,21 +5,23 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-void: #030712;
-  --color-abyss: #050A18;
+  --color-obsidian: #02040A;
+  --color-midnight: #040816;
   --color-navy-surface: #091124;
   --color-navy-elevated: #0E1933;
-  --color-cyan-glow: #06B6D4;
-  --color-cyan-bright: #22D3EE;
+  --color-electric-cyan: #22D3EE;
+  --color-cyan-core: #06B6D4;
+  --color-ultraviolet: #7C3AED;
+  --color-ultraviolet-bright: #A78BFA;
   --color-luminous-blue: #3B82F6;
-  --color-purple-mist: #7C3AED;
+  --color-crisp-canvas: #F8FAFC;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #030712;
-    color: #F1F5F9;
+    background-color: #02040A;
+    color: #F8FAFC;
     color-scheme: dark;
   }
 
@@ -41,31 +43,21 @@
 .bg-defense-grid {
   background-image:
     linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Light editorial grid for bright contrast sections */
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 /* Subtle procedural SVG texture */
 .defense-noise {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-}
-
-@keyframes defense-orbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes defense-orbit-reverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
 }
 
 @keyframes atmospheric-float {
@@ -83,20 +75,12 @@
   }
 }
 
-.animate-defense-orbit {
-  animation: defense-orbit 48s linear infinite;
-}
-
-.animate-defense-orbit-reverse {
-  animation: defense-orbit-reverse 64s linear infinite;
-}
-
 .animate-atmospheric-float {
   animation: atmospheric-float 16s ease-in-out infinite;
 }
 
 .animate-data-flow {
-  animation: data-flow-dash 3s linear infinite;
+  animation: data-flow-dash 2.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

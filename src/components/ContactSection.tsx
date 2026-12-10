@@ -16,7 +16,6 @@ export function ContactSection({
   const [senderEmail, setSenderEmail] = useState('');
   const [subject, setSubject] = useState(initialSubject);
   const [message, setMessage] = useState('');
-  // Hidden honeypot input for automated spam mitigation
   const [honeypot, setHoneypot] = useState('');
   const mountedAtRef = useRef<number>(Date.now());
   const cooldownUntilRef = useRef<number>(0);
@@ -87,7 +86,7 @@ export function ContactSection({
       cooldownUntilRef.current = Date.now() + 15_000;
       setStatusMessage({
         type: 'success',
-        text: 'Your inquiry has been received securely. Our advisory team at Netium Technologies Limited will respond shortly.',
+        text: 'Your message has been sent securely. Our team at Netium Technologies Limited will reply shortly.',
       });
       setSenderName('');
       setSenderEmail('');
@@ -96,7 +95,7 @@ export function ContactSection({
     } catch {
       setStatusMessage({
         type: 'error',
-        text: 'Unable to send your message right now. You may also reach us directly at info@netiumtechnologies.com.',
+        text: 'Unable to send your message right now. Please write directly to info@netiumtechnologies.com.',
       });
     } finally {
       setSubmitting(false);
@@ -115,14 +114,7 @@ export function ContactSection({
           className="absolute -bottom-32 right-[-8%] w-[580px] h-[580px] rounded-full opacity-20 blur-3xl animate-atmospheric-float"
           style={{
             background:
-              'radial-gradient(circle, rgba(34,211,238,0.34) 0%, rgba(59,130,246,0.2) 45%, transparent 72%)',
-          }}
-        />
-        <div
-          className="absolute top-12 -left-24 w-[420px] h-[420px] rounded-full opacity-15 blur-3xl"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(124,58,237,0.32) 0%, rgba(34,211,238,0.12) 50%, transparent 72%)',
+              'radial-gradient(circle, rgba(34,211,238,0.34) 0%, rgba(124,58,237,0.22) 50%, transparent 72%)',
           }}
         />
       </div>
@@ -130,11 +122,13 @@ export function ContactSection({
       <div className="relative max-w-[1280px] mx-auto px-6 space-y-14">
         <div className="max-w-4xl space-y-4">
           <p className="font-mono text-xs tracking-[0.16em] uppercase text-[#22D3EE]">
-            05 · Contact Us
+            06 · Contact Us
           </p>
-          <h2 className="font-display text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.03] text-balance">
-            LET&apos;S SECURE YOUR{' '}
-            <span className="text-[#22D3EE]">DIGITAL FUTURE.</span>
+          <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.02] text-balance">
+            LET&apos;S BUILD A MORE SECURE{' '}
+            <span className="bg-gradient-to-r from-[#22D3EE] to-[#A78BFA] bg-clip-text text-transparent">
+              DIGITAL FUTURE.
+            </span>
           </h2>
         </div>
 
@@ -142,9 +136,8 @@ export function ContactSection({
           {/* Left Column: Direct Company Contact Information */}
           <div className="lg:col-span-5 space-y-6">
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Partner with Netium Technologies Limited for cybersecurity strategy, security audits,
-              staff awareness training, mobile device management, data encryption, or intelligent
-              cloud advisory.
+              Have a cybersecurity challenge or planning your move to the cloud? Let&apos;s start a
+              conversation.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -154,6 +147,16 @@ export function ContactSection({
                   <p className="text-xs font-mono text-slate-400">Company</p>
                   <p className="text-sm font-semibold text-white">
                     {NETIUM_BRAND.contact.company}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#091124]">
+                <MapPin className="w-5 h-5 text-[#A78BFA] shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-slate-400">Location</p>
+                  <p className="text-sm font-semibold text-white">
+                    {NETIUM_BRAND.contact.location}
                   </p>
                 </div>
               </div>
@@ -183,16 +186,6 @@ export function ContactSection({
                   </p>
                 </div>
               </a>
-
-              <div className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#091124]">
-                <MapPin className="w-5 h-5 text-[#A78BFA] shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-xs font-mono text-slate-400">Location</p>
-                  <p className="text-sm font-semibold text-white">
-                    {NETIUM_BRAND.contact.location}
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -201,9 +194,8 @@ export function ContactSection({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="p-6 sm:p-9 rounded-2xl border border-cyan-500/20 bg-[#091124] space-y-5 shadow-[0_24px_60px_rgba(3,7,18,0.6)]"
+              className="p-6 sm:p-9 rounded-2xl border border-cyan-500/20 bg-[#091124] space-y-5 shadow-[0_24px_60px_rgba(2,4,10,0.65)]"
             >
-              {/* Offscreen Honeypot */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="company-website">Leave this field empty</label>
                 <input
@@ -229,13 +221,13 @@ export function ContactSection({
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#030712] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
+                    className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#02040A] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label htmlFor="contact-email" className="block text-xs font-mono text-slate-300">
-                    Email Address
+                    Email
                   </label>
                   <input
                     id="contact-email"
@@ -245,7 +237,7 @@ export function ContactSection({
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
                     placeholder="name@organisation.com"
-                    className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#030712] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
+                    className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#02040A] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -261,8 +253,8 @@ export function ContactSection({
                   maxLength={CONTACT_LIMITS.SUBJECT_MAX}
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Security assessment, cloud advisory, or awareness training"
-                  className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#030712] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
+                  placeholder="Cybersecurity assessment, cloud advisory, or training"
+                  className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#02040A] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
                 />
               </div>
 
@@ -277,8 +269,8 @@ export function ContactSection({
                   maxLength={CONTACT_LIMITS.MESSAGE_MAX}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share your organisation's goals, security priorities, or cloud questions..."
-                  className="w-full p-4 rounded-lg border border-white/10 bg-[#030712] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors resize-y"
+                  placeholder="Tell us about your cybersecurity challenge or cloud plans..."
+                  className="w-full p-4 rounded-lg border border-white/10 bg-[#02040A] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors resize-y"
                 />
               </div>
 
@@ -302,10 +294,10 @@ export function ContactSection({
 
               <MagneticButton
                 type="submit"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold tracking-wide text-[#030712] bg-[#22D3EE] hover:bg-[#38BDF8] disabled:opacity-60 rounded-lg transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold tracking-wide text-[#02040A] bg-[#22D3EE] hover:bg-[#38BDF8] disabled:opacity-60 rounded-lg transition-colors"
               >
                 <Send className="w-4 h-4" />
-                <span>{submitting ? 'SENDING MESSAGE...' : 'SEND MESSAGE'}</span>
+                <span>{submitting ? 'Sending Message...' : 'Send Message'}</span>
               </MagneticButton>
             </form>
           </div>

@@ -9,10 +9,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#030712] border-t border-white/[0.08] overflow-hidden">
+    <footer className="relative bg-[#02040A] border-t border-white/[0.08] overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
-          {/* Column 1: Brand Identity */}
+          {/* Column 1: Brand Identity & Signature Statement */}
           <div className="md:col-span-5 space-y-4">
             <Link to="/" className="inline-flex items-center gap-3 group">
               <NetiumLogo size={38} className="transition-transform duration-300 group-hover:scale-105" />
@@ -21,7 +21,7 @@ export function Footer() {
                   {NETIUM_BRAND.companyName}
                 </span>
                 <span className="font-mono text-[10px] tracking-[0.14em] text-cyan-400/80 mt-1">
-                  THE DIGITAL DEFENSE EXPERIENCE
+                  {NETIUM_BRAND.signatureStatement}
                 </span>
               </div>
             </Link>
@@ -33,12 +33,17 @@ export function Footer() {
           {/* Column 2: Quick Links */}
           <div className="md:col-span-3 space-y-3">
             <h3 className="font-mono text-xs uppercase tracking-wider text-cyan-400">
-              Quick Links
+              Navigation
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/who-we-are" className="text-slate-300 hover:text-[#22D3EE] transition-colors">
                   Who We Are
+                </Link>
+              </li>
+              <li>
+                <Link to="/about-us" className="text-slate-300 hover:text-[#22D3EE] transition-colors">
+                  About Us
                 </Link>
               </li>
               <li>
@@ -49,11 +54,6 @@ export function Footer() {
               <li>
                 <Link to="/cloud-services" className="text-slate-300 hover:text-[#22D3EE] transition-colors">
                   Cloud Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/about-us" className="text-slate-300 hover:text-[#22D3EE] transition-colors">
-                  About Us
                 </Link>
               </li>
               <li>
@@ -106,7 +106,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal & Scroll-to-Top Row */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>
             &copy; {new Date().getFullYear()} {NETIUM_BRAND.contact.company}. All rights reserved.

@@ -2,6 +2,7 @@ export interface BrandIdentity {
   companyName: string;
   shortName: string;
   positioning: string;
+  signatureStatement: string;
   tagline: string;
   footerSummary: string;
   contact: {
@@ -22,50 +23,70 @@ export interface FocusObjective {
 
 export interface WhyChooseItem {
   id: string;
+  index: string;
   title: string;
   description: string;
-  accent: 'cyan' | 'blue' | 'purple' | 'teal';
+  supportingDetail: string;
+  accent: 'cyan' | 'violet' | 'blue' | 'slate';
 }
 
 export interface ServiceOffering {
   id: string;
+  slug: string;
   index: string;
   title: string;
   shortTitle: string;
+  headline: string;
   summary: string;
+  extendedOverview: string;
   deliverables: string[];
+  outcomes: string[];
   whoItHelps: string;
+  visualTheme: 'roadmap' | 'audit' | 'awareness' | 'mdm' | 'encryption';
 }
+
+export type CloudFocusZone =
+  | 'strategy'
+  | 'infrastructure'
+  | 'migration'
+  | 'performance'
+  | 'risk'
+  | 'cost'
+  | 'vendor'
+  | 'architecture'
+  | 'governance';
 
 export interface CloudServiceOffering {
   id: string;
+  slug: string;
   index: string;
   title: string;
+  zone: CloudFocusZone;
+  zoneLabel: string;
   summary: string;
+  extendedOverview: string;
   keyFocus: string[];
+  outcomes: string[];
 }
 
-export interface EcosystemNode {
+export interface CyberWorldStage {
   id: string;
-  label: string;
-  category: string;
-  summary: string;
-  controls: string[];
-  x: number;
-  y: number;
-  accent: 'cyan' | 'blue' | 'purple';
+  index: string;
+  focusPart: 'shield' | 'endpoints' | 'encryption' | 'cloud' | 'threat';
+  title: string;
+  subtitle: string;
+  description: string;
+  safeguards: string[];
 }
 
-/**
- * Centralized, easily editable company profile and copy for NETIUM TECHNOLOGIES LIMITED.
- */
 export const NETIUM_BRAND: BrandIdentity = {
   companyName: 'NETIUM TECHNOLOGIES LIMITED',
   shortName: 'NETIUM',
   positioning: 'Cybersecurity | Cloud Advisory | Digital Protection | Technology Solutions',
-  tagline: 'Cybersecurity and Cloud Advisory Solutions Built for a Safer, Smarter Digital World.',
+  signatureStatement: 'BEYOND DIGITAL SECURITY. INTO A SAFER FUTURE.',
+  tagline: 'Intelligent Cybersecurity. Smarter Cloud Solutions. Stronger Digital Futures.',
   footerSummary:
-    'Cybersecurity and cloud advisory partner helping startups and established organisations build resilient, compliant, and scalable digital operations.',
+    'Protecting businesses through accessible cybersecurity and intelligent cloud advisory solutions built for confidence, continuity, and control.',
   contact: {
     company: 'Netium Technologies Limited',
     email: 'info@netiumtechnologies.com',
@@ -75,41 +96,42 @@ export const NETIUM_BRAND: BrandIdentity = {
 };
 
 export const HERO_CONTENT = {
-  headingLine1: 'SECURING YOUR',
-  headingLine2: 'DIGITAL FUTURE.',
+  brandEyebrow: 'NETIUM TECHNOLOGIES LIMITED',
+  headingLine1: 'YOUR DIGITAL WORLD.',
+  headingLine2: 'OUR PRIORITY.',
   supportingHeadline:
-    'Cybersecurity and Cloud Advisory Solutions Built for a Safer, Smarter Digital World.',
+    'Intelligent Cybersecurity. Smarter Cloud Solutions. Stronger Digital Futures.',
   description:
-    'Netium Technologies Limited is your trusted partner for cybersecurity and cloud advisory services, helping startups and established organisations navigate the digital landscape securely and efficiently.',
-  primaryCta: 'EXPLORE OUR SERVICES',
-  secondaryCta: 'TALK TO OUR EXPERTS',
+    'Protecting businesses through accessible cybersecurity and intelligent cloud advisory solutions.',
+  primaryCta: 'EXPLORE OUR SOLUTIONS',
+  secondaryCta: "LET'S TALK",
 };
 
 export const WHO_WE_ARE_CONTENT = {
   sectionLabel: '01 · Who We Are',
-  heading: 'PROTECTING WHAT POWERS YOUR BUSINESS.',
+  heading: 'THE FUTURE IS DIGITAL. SECURITY IS ESSENTIAL.',
+  leadParagraph:
+    'As organisations accelerate into cloud-first operations, every connected system, device, and workflow introduces both opportunity and exposure.',
   paragraphs: [
-    'The digital landscape continues to evolve rapidly, and organisations face increasing threats to their data, systems, and operations. From malicious cyberattacks to accidental human errors, every digital interaction carries risk.',
-    'Netium Technologies Limited serves as your strategic partner in cybersecurity and cloud advisory, delivering practical, effective, and scalable solutions tailored to your organisation.',
-    'We work with startups and established organisations alike, ensuring our clients can focus on innovation and growth while we protect what matters most.',
-    'Cybersecurity is not just about protection—it is about confidence, continuity, and control. At Netium Technologies Limited, we combine technical expertise with strategic advisory to keep your digital operations secure and compliant.',
+    'Netium Technologies Limited serves as your trusted cybersecurity and cloud advisory partner—delivering practical, scalable protection for startups and established organisations alike.',
+    'From reducing human-factor exposure to structuring resilient cloud infrastructure, we align technical safeguards with your business goals so your team can innovate with confidence, continuity, and control.',
   ],
 };
 
 export const ABOUT_US_CONTENT = {
-  sectionLabel: '02 · About Us',
-  heading: 'BUILT TO MAKE DIGITAL DEFENSE ACCESSIBLE.',
+  sectionLabel: '05 · Mission & Vision',
+  heading: 'BEYOND DIGITAL SECURITY. INTO A SAFER FUTURE.',
   mission: {
-    title: 'Our Mission',
+    label: 'Our Mission',
     statement:
       'Our mission is to build and promote effective cyber security solutions for startups and established organisations.',
   },
   vision: {
-    title: 'Our Vision',
+    label: 'Our Vision',
     statement: 'Our vision is to build a safer cyber world.',
   },
   focusIntro:
-    'Every advisory engagement and technical recommendation is guided by five core commitments designed to close the protection gap for growing and established teams.',
+    'Five core commitments guide our advisory work, ensuring modern security and cloud practices remain practical and attainable for growing teams.',
   focusItems: [
     {
       id: 'affordable-solutions',
@@ -117,15 +139,15 @@ export const ABOUT_US_CONTENT = {
       title: 'Accessible Solutions for Startups & SMEs',
       statement: 'Develop low-cost/free cyber security solutions for startups and SMEs.',
       detail:
-        'Lowering the financial barrier to essential security hygiene so early-stage teams and growing enterprises can protect critical assets from day one.',
+        'Removing financial barriers to foundational cyber hygiene so emerging businesses can safeguard customer trust early.',
     },
     {
       id: 'standards-advocacy',
       index: '02',
-      title: 'Standards & Regulatory Adoption',
+      title: 'Standards & Regulatory Alignment',
       statement: 'Advocate for the adoption of cyber security standards and regulations.',
       detail:
-        'Helping leadership align operations with recognised security frameworks and privacy obligations before compliance gaps become operational risks.',
+        'Translating regulatory frameworks into practical, clear operational steps without overwhelming engineering teams.',
     },
     {
       id: 'risk-education',
@@ -133,7 +155,7 @@ export const ABOUT_US_CONTENT = {
       title: 'Risk Awareness & Best Practices',
       statement: 'Educate organisations on cyber security risks and best practices.',
       detail:
-        'Equipping staff, engineers, and decision-makers with clear, actionable awareness to reduce human-factor exposure across daily digital workflows.',
+        'Empowering everyday decision-makers and technical teams to recognise evolving threats before incidents occur.',
     },
     {
       id: 'cyber-insurance',
@@ -141,7 +163,7 @@ export const ABOUT_US_CONTENT = {
       title: 'Affordable Cybersecurity Insurance Advocacy',
       statement: 'Advocate for affordable cybersecurity insurance for SMEs and startups.',
       detail:
-        'Championing practical financial risk transfer alongside technical readiness so smaller organisations can recover with confidence.',
+        'Promoting realistic financial resilience paired with technical readiness for startups and mid-sized firms.',
     },
     {
       id: 'cloud-adoption',
@@ -149,7 +171,7 @@ export const ABOUT_US_CONTENT = {
       title: 'Cloud-Based Cybersecurity Adoption',
       statement: 'Advocate for adoption of cloud-based cybersecurity solutions.',
       detail:
-        'Guiding teams toward modern, scalable cloud-native security capabilities that evolve smoothly alongside distributed workforces.',
+        'Helping distributed organisations deploy agile, scalable cloud security controls that grow with operations.',
     },
   ] satisfies FocusObjective[],
 };
@@ -157,294 +179,443 @@ export const ABOUT_US_CONTENT = {
 export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   {
     id: 'expertise',
+    index: '01',
     title: 'EXPERTISE',
     description: 'Experienced cybersecurity and cloud advisory specialists.',
+    supportingDetail:
+      'Deep practical knowledge spanning security governance, architectural audits, device control, and cloud transformation.',
     accent: 'cyan',
   },
   {
-    id: 'cost-effective',
-    title: 'COST EFFECTIVE',
+    id: 'cost-effectiveness',
+    index: '02',
+    title: 'COST EFFECTIVENESS',
     description: 'Practical solutions designed for startups and SMEs.',
+    supportingDetail:
+      'Disciplined security and cloud recommendations sized to your actual operational stage—maximising protection per shilling.',
     accent: 'blue',
   },
   {
     id: 'compliance-focus',
+    index: '03',
     title: 'COMPLIANCE FOCUS',
     description: 'Guidance aligned with modern standards and regulations.',
-    accent: 'purple',
+    supportingDetail:
+      'Structured privacy, encryption, and governance practices that prepare organisations for partner reviews and regulatory expectations.',
+    accent: 'violet',
   },
   {
     id: 'proactive-security',
+    index: '04',
     title: 'PROACTIVE SECURITY',
     description: 'Preventing threats before they disrupt your business.',
-    accent: 'teal',
+    supportingDetail:
+      'Identifying exposures, strengthening staff habits, and hardening cloud configurations long before operational disruption strikes.',
+    accent: 'slate',
   },
 ];
 
 export const MAIN_SERVICES_CONTENT = {
-  sectionLabel: '03 · Main Services',
-  heading: 'ADVANCED CYBERSECURITY. CONFIDENT DIGITAL OPERATIONS.',
+  sectionLabel: '02 · Cybersecurity Services',
+  heading: 'ARCHITECTED FOR RESILIENCE. BUILT FOR REAL TEAMS.',
   subtitle:
-    'Structured cybersecurity programmes engineered to evaluate risk, strengthen controls, educate teams, and protect business continuity.',
+    'Interactive cybersecurity advisory programmes covering strategy, infrastructure assessment, human readiness, mobile endpoints, and data privacy.',
   services: [
     {
       id: 'strategy-roadmap',
+      slug: 'cybersecurity-strategy-and-roadmap-development',
       index: '01',
-      title: 'Strategy & Roadmap Development',
+      title: 'Cybersecurity Strategy and Roadmap Development',
       shortTitle: 'Strategy & Roadmap',
+      headline: 'Align executive leadership, risk priorities, and technical milestones.',
       summary:
-        'Strategic cybersecurity planning aligned with your business priorities, operational risk profile, and growth stage.',
+        'Strategic cybersecurity planning tailored to your operational stage, risk landscape, and long-term business objectives.',
+      extendedOverview:
+        'Security succeeds when it supports growth rather than blocking it. We work closely with founders, IT leads, and executive stakeholders to establish a clear risk baseline, prioritise high-impact controls, and sequence a realistic multi-quarter cybersecurity roadmap.',
       deliverables: [
-        'Risk posture baseline and executive security alignment',
-        'Phased multi-quarter security investment roadmap',
-        'Governance policies, roles, and practical control milestones',
+        'Organisational risk baseline & security maturity review',
+        'Prioritised multi-phase security roadmap aligned to budget',
+        'Core security governance policies, roles, and escalation paths',
       ],
-      whoItHelps: 'Ideal for startups formalising security governance and established teams scaling controls.',
+      outcomes: [
+        'Clear visibility for leadership into top digital risks',
+        'Cost-aware roadmap avoiding wasted tooling spend',
+        'Consistent security governance across growing teams',
+      ],
+      whoItHelps:
+        'Startups establishing their first formal security framework and established firms modernising governance.',
+      visualTheme: 'roadmap',
     },
     {
       id: 'security-audits',
+      slug: 'security-audits-and-assessments',
       index: '02',
-      title: 'Security Audits & Assessments',
-      shortTitle: 'Audits & Assessments',
+      title: 'Security Audits and Assessments',
+      shortTitle: 'Security Audits',
+      headline: 'Uncover configuration gaps, access risks, and blind spots early.',
       summary:
-        'Methodical evaluation of systems, networks, cloud configurations, and internal workflows to identify gaps before disruption occurs.',
+        'Methodical evaluations of your applications, networks, cloud posture, and internal controls before threats exploit them.',
+      extendedOverview:
+        'Blind spots in cloud permissions, legacy configurations, or third-party integrations create silent exposure. Our security audits examine your environment systematically and deliver plain-English remediation priorities your team can execute immediately.',
       deliverables: [
-        'Infrastructure, access, and configuration review',
-        'Prioritised vulnerability and gap findings report',
-        'Actionable remediation guidance tailored to engineering capacity',
+        'Infrastructure, identity, and access control inspection',
+        'Prioritised findings matrix ranked by operational impact',
+        'Actionable remediation walkthrough with engineering teams',
       ],
-      whoItHelps: 'Built for organisations preparing for growth, partner due diligence, or system upgrades.',
+      outcomes: [
+        'Early identification of high-risk misconfigurations',
+        'Readiness for enterprise customer or partner reviews',
+        'Focused remediation plans with zero guesswork',
+      ],
+      whoItHelps:
+        'Organisations scaling operations, onboarding enterprise clients, or validating existing defenses.',
+      visualTheme: 'audit',
     },
     {
       id: 'awareness-training',
+      slug: 'cybersecurity-awareness-training',
       index: '03',
       title: 'Cybersecurity Awareness Training',
       shortTitle: 'Awareness Training',
+      headline: 'Turn everyday staff habits into your strongest perimeter.',
       summary:
-        'Engaging, practical training designed to help teams recognise social engineering, phishing, and everyday operational hazards.',
+        'Practical, engaging training programmes equipping staff to spot social engineering, credential traps, and data handling hazards.',
+      extendedOverview:
+        'Accidental human error remains one of the most frequent entry points for cyber disruption. We design accessible, role-relevant training sessions that build lasting security instincts across leadership, finance, operations, and engineering teams.',
       deliverables: [
-        'Role-aware security hygiene workshops for staff and leadership',
-        'Practical threat recognition for email, credentials, and remote work',
-        'Clear internal reporting and incident escalation habits',
+        'Interactive workshops tailored to real-world workplace threats',
+        'Phishing, credential hygiene, and social engineering defence',
+        'Clear internal reporting habits for suspicious activity',
       ],
-      whoItHelps: 'Essential for reducing accidental human error across distributed and hybrid teams.',
+      outcomes: [
+        'Measurably stronger everyday security awareness',
+        'Reduced risk of accidental data disclosure or fraud',
+        'Confident staff response when suspicious requests appear',
+      ],
+      whoItHelps:
+        'Hybrid, remote, and office-based organisations looking to eliminate preventable human error.',
+      visualTheme: 'awareness',
     },
     {
       id: 'mdm',
+      slug: 'mobile-device-management',
       index: '04',
-      title: 'Mobile Device Management (MDM)',
+      title: 'Mobile Device Management',
       shortTitle: 'Mobile Device Management',
+      headline: 'Unified control over every phone, tablet, and laptop in the field.',
       summary:
-        'Centralised control and policy enforcement across laptops, tablets, and mobile endpoints accessing company data.',
+        'Centralised policy enforcement, endpoint visibility, encryption baselines, and remote protection for distributed workforces.',
+      extendedOverview:
+        'Modern business data lives across laptops and mobile devices well beyond traditional office walls. We architect practical Mobile Device Management (MDM) setups that protect corporate records without slowing down employee productivity.',
       deliverables: [
-        'Endpoint enrolment, encryption, and screen-lock baseline policies',
-        'Controlled application access and remote wipe readiness',
-        'Device inventory visibility across remote and hybrid workforces',
+        'Device enrolment workflows for corporate and BYOD endpoints',
+        'Enforced screen-lock, OS update, and storage encryption rules',
+        'Lost-device selective wipe and access revocation procedures',
       ],
-      whoItHelps: 'Critical for teams supporting remote employees, field staff, or BYOD workflows.',
+      outcomes: [
+        'Protected company data on remote and mobile endpoints',
+        'Faster onboarding and offboarding of staff devices',
+        'Consistent security baseline across mixed hardware fleets',
+      ],
+      whoItHelps:
+        'Teams with remote workers, travelling executives, or field staff handling sensitive records.',
+      visualTheme: 'mdm',
     },
     {
       id: 'encryption-privacy',
+      slug: 'data-encryption-and-privacy-compliance',
       index: '05',
-      title: 'Data Encryption & Privacy Compliance',
+      title: 'Data Encryption and Privacy Compliance',
       shortTitle: 'Encryption & Privacy',
+      headline: 'Protect sensitive records at rest, in motion, and under regulation.',
       summary:
-        'Safeguarding sensitive organisational and customer data at rest and in transit while aligning with modern privacy regulations.',
+        'Cryptographic data protection and privacy governance designed to keep confidential information safe and regulatory-ready.',
+      extendedOverview:
+        'Protecting customer trust requires knowing where sensitive data resides, how it travels, and who can decrypt it. We help organisations design practical encryption standards and privacy compliance practices aligned with modern regulations.',
       deliverables: [
-        'Data classification and sensitive information flow mapping',
-        'Encryption-at-rest, transport security, and key handling advisory',
-        'Privacy governance alignment with modern standards and regulations',
+        'Sensitive data mapping and classification workflows',
+        'Encryption-at-rest, TLS transport, and key handling standards',
+        'Privacy governance alignment with modern regulatory rules',
       ],
-      whoItHelps: 'Designed for businesses handling regulated customer records, financial data, or IP.',
-    },
-    {
-      id: 'cloud-security-resilience',
-      index: '06',
-      title: 'Cloud Security & Threat Resilience Advisory',
-      shortTitle: 'Threat Resilience',
-      summary:
-        'Practical advisory on adopting cloud-based security controls, identity boundaries, and continuity practices without excessive complexity.',
-      deliverables: [
-        'Identity and access boundary design across cloud workloads',
-        'Cloud-native security monitoring and alerting architecture guidance',
-        'Proactive incident readiness and business continuity alignment',
+      outcomes: [
+        'Strong protection for customer, financial, and proprietary records',
+        'Reduced exposure in the event of device loss or breach',
+        'Structured alignment with modern data privacy frameworks',
       ],
-      whoItHelps: 'Tailored for startups and SMEs transitioning into cloud-based cybersecurity operations.',
+      whoItHelps:
+        'Businesses processing client personal data, regulated records, or proprietary intellectual property.',
+      visualTheme: 'encryption',
     },
   ] satisfies ServiceOffering[],
 };
 
 export const CLOUD_SERVICES_CONTENT = {
-  sectionLabel: '04 · Cloud Services',
-  heading: 'POWER YOUR BUSINESS WITH INTELLIGENT CLOUD SOLUTIONS.',
+  sectionLabel: '03 · Cloud Advisory Services',
+  heading: 'INTELLIGENT CLOUD INFRASTRUCTURE. ENGINEERED FOR CLARITY.',
   description:
-    'From initial readiness reviews to resilient multi-layer cloud architectures, we guide organisations through every stage of secure, cost-aware cloud adoption.',
+    'Select any of our nine cloud advisory services below to highlight its role inside the interactive cloud architecture and inspect full deliverables.',
   services: [
     {
-      id: 'cloud-readiness',
+      id: 'cloud-strategy-development',
+      slug: 'cloud-strategy-development',
       index: '01',
-      title: 'Cloud Readiness Assessment',
-      summary:
-        'Evaluate existing infrastructure, workloads, operational skills, and security baselines to determine the right path to the cloud.',
-      keyFocus: [
-        'Application & workload dependency discovery',
-        'Security, compliance & latency readiness review',
-        'Clear go/no-go technical readiness report',
-      ],
-    },
-    {
-      id: 'cloud-strategy',
-      index: '02',
       title: 'Cloud Strategy Development',
+      zone: 'strategy',
+      zoneLabel: 'Control & Strategy Plane',
       summary:
-        'Define an actionable cloud adoption blueprint aligned with business agility, risk tolerance, and sustainable operating budgets.',
+        'Define an actionable cloud adoption roadmap aligned with business agility, security obligations, and sustainable growth.',
+      extendedOverview:
+        'Successful cloud adoption begins with clear strategic intent. We help leadership evaluate workload suitability, establish cloud governance guardrails, and map phased execution milestones tied directly to business priorities.',
       keyFocus: [
-        'Public, hybrid, or multi-cloud model selection',
-        'Governance guardrails and operating model design',
-        'Phased execution milestones tied to business goals',
+        'Workload suitability and operating model planning',
+        'Public, hybrid, or multi-cloud decision frameworks',
+        'Executive roadmap balancing agility, risk, and budget',
+      ],
+      outcomes: [
+        'Clear alignment between IT investments and business goals',
+        'Predictable phased cloud rollout milestones',
       ],
     },
     {
-      id: 'cloud-migration',
+      id: 'cloud-infrastructure-design',
+      slug: 'cloud-infrastructure-design',
+      index: '02',
+      title: 'Cloud Infrastructure Design',
+      zone: 'infrastructure',
+      zoneLabel: 'Compute & Network Layer',
+      summary:
+        'Design resilient, segmented cloud environments built for high availability, clean network isolation, and dependable scaling.',
+      extendedOverview:
+        'Well-structured cloud infrastructure prevents lateral security movement and operational bottlenecks. We craft clean virtual networks, compute tiers, and storage boundaries engineered for reliability from the ground up.',
+      keyFocus: [
+        'Segmented VPC networking, subnets, and edge security layers',
+        'High-availability compute and fault-tolerant data tiers',
+        'Least-privilege identity and service account boundaries',
+      ],
+      outcomes: [
+        'Resilient infrastructure that handles traffic growth gracefully',
+        'Clean separation between public edge and internal data',
+      ],
+    },
+    {
+      id: 'migration-and-integration',
+      slug: 'migration-and-integration',
       index: '03',
-      title: 'Cloud Migration Planning and Execution',
+      title: 'Migration and Integration',
+      zone: 'migration',
+      zoneLabel: 'Encrypted Data Conduits',
       summary:
-        'Structured transition plans that move workloads, databases, and services into cloud environments while protecting continuity.',
+        'Move workloads, databases, and enterprise applications to the cloud smoothly while safeguarding business continuity.',
+      extendedOverview:
+        'Transitioning legacy or on-premise systems into the cloud requires careful dependency mapping and cutover discipline. We coordinate low-disruption migration waves with verified backups and seamless system integration.',
       keyFocus: [
-        'Wave planning and low-disruption cutover sequencing',
-        'Pre-migration backup and rollback safeguards',
-        'Post-migration validation and security verification',
+        'Application dependency mapping and wave sequencing',
+        'Encrypted data transfer and pre-cutover rollback safety',
+        'Post-migration validation and system integration checks',
+      ],
+      outcomes: [
+        'Minimal operational downtime during cloud transition',
+        'Verified data integrity across newly migrated services',
       ],
     },
     {
-      id: 'cloud-security-compliance',
+      id: 'performance-optimization',
+      slug: 'performance-optimization',
       index: '04',
-      title: 'Cloud Security and Compliance',
+      title: 'Performance Optimization',
+      zone: 'performance',
+      zoneLabel: 'Dynamic Scaling Ring',
       summary:
-        'Embed identity controls, network segmentation, encryption, and regulatory alignment directly into your cloud foundation.',
+        'Eliminate latency bottlenecks, balance compute workloads, and keep digital applications responsive under peak demand.',
+      extendedOverview:
+        'Slow cloud workloads frustrate customers and inflate infrastructure costs. We inspect database queries, caching strategies, scaling thresholds, and network routing to keep systems fast and reliable.',
       keyFocus: [
-        'Least-privilege IAM and network isolation design',
-        'Continuous posture review against modern standards',
-        'Audit-ready logging and data protection controls',
+        'Compute, memory, and database throughput profiling',
+        'Auto-scaling tuning and edge caching improvements',
+        'Latency reduction across distributed user regions',
+      ],
+      outcomes: [
+        'Faster application response times for end users',
+        'Stable system behaviour during traffic spikes',
       ],
     },
     {
-      id: 'cost-optimization',
+      id: 'risk-assessment-and-mitigation',
+      slug: 'risk-assessment-and-mitigation',
       index: '05',
-      title: 'Cost Optimization and Financial Management',
+      title: 'Risk Assessment and Mitigation',
+      zone: 'risk',
+      zoneLabel: 'Perimeter Defense Shield',
       summary:
-        'Eliminate cloud waste and establish predictable spending guardrails so infrastructure scales efficiently with revenue.',
+        'Identify cloud misconfigurations, identity exposures, and continuity hazards before they disrupt operations.',
+      extendedOverview:
+        'Shared responsibility in the cloud leaves security posture squarely in your organisation’s hands. We assess IAM policies, storage permissions, backup isolation, and disaster recovery readiness to close gaps decisively.',
       keyFocus: [
-        'Compute, storage, and licensing right-sizing review',
-        'Budget thresholds, tagging, and spend accountability',
-        'Cost-effective architectures tailored for startups and SMEs',
+        'Cloud posture review across IAM, storage, and APIs',
+        'Disaster recovery (RTO/RPO) and backup resilience checks',
+        'Prioritised risk mitigation playbooks for operations',
+      ],
+      outcomes: [
+        'Clear visibility into cloud security and availability risks',
+        'Stronger continuity readiness against unexpected outages',
       ],
     },
     {
-      id: 'cloud-architecture',
+      id: 'cost-optimization-strategies',
+      slug: 'cost-optimization-strategies',
       index: '06',
-      title: 'Cloud Architecture Design',
+      title: 'Cost Optimization Strategies',
+      zone: 'cost',
+      zoneLabel: 'Resource Efficiency Plane',
       summary:
-        'Design resilient, modular cloud topologies built for high availability, clean separation of duties, and secure data flows.',
+        'Eliminate unnecessary cloud spend through right-sizing, resource tagging, and clear financial accountability.',
+      extendedOverview:
+        'Unchecked cloud sprawl quietly drains startup and enterprise budgets alike. We audit idle instances, storage tiers, and reservation options to deliver cost-effective cloud operations without sacrificing performance.',
       keyFocus: [
-        'Fault-tolerant network and service tier design',
-        'Secure API, edge, and database boundary patterns',
-        'Scalable foundations ready for future product growth',
+        'Compute and storage right-sizing analysis',
+        'Budget alerts, cost allocation tagging, and spend guardrails',
+        'Cost-effective licensing and usage commitments',
+      ],
+      outcomes: [
+        'Predictable monthly cloud expenditure',
+        'Removal of idle or oversized resource waste',
       ],
     },
     {
-      id: 'training-knowledge',
+      id: 'vendor-selection-and-management',
+      slug: 'vendor-selection-and-management',
       index: '07',
-      title: 'Training and Knowledge Transfer',
+      title: 'Vendor Selection and Management',
+      zone: 'vendor',
+      zoneLabel: 'Partner Integration Bridge',
       summary:
-        'Empower internal engineering and operations staff to manage, secure, and troubleshoot cloud platforms independently.',
+        'Objective evaluation of cloud providers, security tools, and service agreements to safeguard your technical and commercial interests.',
+      extendedOverview:
+        'Choosing the right cloud platform or managed tooling vendor impacts your costs and lock-in risk for years. We provide impartial comparisons focused on capability fit, SLA reliability, data residency, and commercial clarity.',
       keyFocus: [
-        'Hands-on architecture and security workflow walkthroughs',
-        'Operational runbooks and team enablement sessions',
-        'Best-practice habits for day-to-day cloud governance',
+        'Requirement-led comparison of cloud providers and SaaS tools',
+        'SLA, support tier, and vendor lock-in risk evaluation',
+        'Commercial terms and licensing structure review',
+      ],
+      outcomes: [
+        'Confident vendor decisions backed by technical evidence',
+        'Fair service terms aligned with long-term scalability',
       ],
     },
     {
-      id: 'vendor-selection',
+      id: 'cloud-architecture-and-implementation',
+      slug: 'cloud-architecture-and-implementation',
       index: '08',
-      title: 'Vendor Selection and Negotiation',
+      title: 'Cloud Architecture and Implementation',
+      zone: 'architecture',
+      zoneLabel: 'Core Infrastructure Hub',
       summary:
-        'Objective technical evaluation of cloud providers, security tooling, and service agreements to protect commercial and operational interests.',
+        'Turn architectural blueprints into production-ready, automated, security-hardened cloud foundations.',
+      extendedOverview:
+        'From blueprint to live deployment, we guide engineering teams in implementing modular, repeatable cloud foundations complete with clean environments, automated safeguards, and operational documentation.',
       keyFocus: [
-        'Requirement-driven provider and SaaS capability comparison',
-        'SLA, data residency, and lock-in risk evaluation',
-        'Support for commercial terms and licensing alignment',
+        'Production-grade environment setup and segmentation',
+        'Repeatable configuration standards and team handover',
+        'Integrated security monitoring and backup pipelines',
+      ],
+      outcomes: [
+        'Dependable production cloud environments ready for growth',
+        'Empowered internal teams through clear knowledge transfer',
       ],
     },
     {
-      id: 'disaster-recovery',
+      id: 'compliance-and-governance-solutions',
+      slug: 'compliance-and-governance-solutions',
       index: '09',
-      title: 'Disaster Recovery and Business Continuity Planning',
+      title: 'Compliance and Governance Solutions',
+      zone: 'governance',
+      zoneLabel: 'Audit & Continuity Vault',
       summary:
-        'Prepare critical systems and data for unexpected outages with tested recovery objectives, resilient backups, and clear response plans.',
+        'Embed audit logging, policy guardrails, and regulatory compliance directly into everyday cloud operations.',
+      extendedOverview:
+        'Staying compliant in dynamic cloud environments requires automated guardrails rather than manual spreadsheets. We establish clear governance policies, audit trails, and privacy controls aligned with modern standards.',
       keyFocus: [
-        'Recovery time (RTO) and recovery point (RPO) planning',
-        'Isolated, encrypted backup and failover strategies',
-        'Actionable continuity playbooks for key business functions',
+        'Centralised audit logging and access accountability',
+        'Policy guardrails aligned with regulatory standards',
+        'Data residency, retention, and privacy governance',
+      ],
+      outcomes: [
+        'Audit-ready cloud visibility for stakeholders and regulators',
+        'Consistent policy enforcement across multiple teams',
       ],
     },
   ] satisfies CloudServiceOffering[],
 };
 
-export const ECOSYSTEM_NODES: EcosystemNode[] = [
+export const CYBER_WORLD_STAGES: CyberWorldStage[] = [
   {
-    id: 'devices',
-    label: 'Connected Business Devices',
-    category: 'Endpoint Perimeter',
-    summary:
-      'Laptops, smartphones, and remote workstations authenticated through Mobile Device Management and baseline endpoint hygiene.',
-    controls: ['MDM policy enforcement', 'Full-disk encryption', 'Verified device identity'],
-    x: 15,
-    y: 26,
-    accent: 'cyan',
+    id: 'stage-shield',
+    index: '01',
+    focusPart: 'shield',
+    title: 'Central Digital Security Shield',
+    subtitle: 'Core Governance & Policy Perimeter',
+    description:
+      'Every digital ecosystem begins with clear security strategy, risk awareness, and enforceable policies that anchor how people, devices, and cloud workloads interact.',
+    safeguards: [
+      'Cybersecurity Strategy & Roadmap alignment',
+      'Regular Security Audits & posture verification',
+      'Human-centric Cyber Awareness Training',
+    ],
   },
   {
-    id: 'encryption',
-    label: 'Encryption & Privacy Gate',
-    category: 'Data Protection Layer',
-    summary:
-      'Data in transit and at rest is protected through modern cryptographic transport, strict key governance, and privacy controls.',
-    controls: ['TLS transport protection', 'Data-at-rest encryption', 'Privacy compliance alignment'],
-    x: 38,
-    y: 50,
-    accent: 'blue',
+    id: 'stage-endpoints',
+    index: '02',
+    focusPart: 'endpoints',
+    title: 'Connected Computers & Mobile Devices',
+    subtitle: 'Distributed Endpoint Control',
+    description:
+      'Laptops, smartphones, and remote workstations connect to company systems from anywhere. Mobile Device Management enforces encryption, lock policies, and safe access.',
+    safeguards: [
+      'Centralised Mobile Device Management (MDM)',
+      'Verified device identity & baseline hygiene',
+      'Remote protection and rapid access revocation',
+    ],
   },
   {
-    id: 'cloud',
-    label: 'Cloud Infrastructure',
-    category: 'Scalable Foundation',
-    summary:
-      'Segmented cloud workloads, identity boundaries, and cost-optimised compute resources configured for resilience and continuity.',
-    controls: ['Least-privilege IAM', 'Network segmentation', 'Backup & disaster recovery'],
-    x: 64,
-    y: 24,
-    accent: 'purple',
+    id: 'stage-encryption',
+    index: '03',
+    focusPart: 'encryption',
+    title: 'Network Connections & Data Encryption',
+    subtitle: 'Protected Information Pathways',
+    description:
+      'Sensitive records travelling between endpoints and cloud platforms are wrapped in modern cryptographic encryption so intercepted traffic remains unreadable.',
+    safeguards: [
+      'End-to-end transport & storage encryption',
+      'Strict privacy governance & data classification',
+      'Protected key management practices',
+    ],
   },
   {
-    id: 'monitoring',
-    label: 'Security Monitoring & Threat Detection',
-    category: 'Proactive Defense',
-    summary:
-      'Continuous visibility across access events, configuration drift, and anomalous activity helps surface risks early.',
-    controls: ['Centralised audit logging', 'Anomaly & posture review', 'Proactive threat triage'],
-    x: 64,
-    y: 74,
-    accent: 'cyan',
+    id: 'stage-cloud',
+    index: '04',
+    focusPart: 'cloud',
+    title: 'Cloud Infrastructure & Continuity',
+    subtitle: 'Resilient Segmented Workloads',
+    description:
+      'Applications and databases operate inside segmented cloud layers engineered for least-privilege access, predictable costs, and dependable disaster recovery.',
+    safeguards: [
+      'Segmented Cloud Infrastructure Design',
+      'Identity & access boundaries across workloads',
+      'Disaster recovery & business continuity planning',
+    ],
   },
   {
-    id: 'governance',
-    label: 'Protection Layers & Human Awareness',
-    category: 'Resilient Operations',
-    summary:
-      'Security audits, strategic roadmaps, and staff awareness training unify technical safeguards with informed everyday decisions.',
-    controls: ['Regular security audits', 'Awareness training', 'Standards & compliance roadmap'],
-    x: 86,
-    y: 48,
-    accent: 'blue',
+    id: 'stage-threat',
+    index: '05',
+    focusPart: 'threat',
+    title: 'Protection Layers & Threat Prevention',
+    subtitle: 'Proactive Defense-in-Depth',
+    description:
+      'Layered outer safeguards intercept suspicious patterns and configuration drift before disruptions reach critical business operations.',
+    safeguards: [
+      'Proactive threat & misconfiguration mitigation',
+      'Layered compliance & governance controls',
+      'Continuous operational readiness across teams',
+    ],
   },
 ];

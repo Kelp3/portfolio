@@ -12,19 +12,22 @@ const CORE_PILLARS = [
     id: 'confidence',
     label: 'Confidence',
     icon: ShieldCheck,
-    summary: 'Operate without blind spots through practical security reviews, clear governance, and trusted protection controls.',
+    summary:
+      'Operate without blind spots through practical security reviews, clear governance, and reliable protection controls.',
   },
   {
     id: 'continuity',
     label: 'Continuity',
     icon: SlidersHorizontal,
-    summary: 'Safeguard critical business operations with resilient cloud architecture, backups, and proactive threat prevention.',
+    summary:
+      'Safeguard business operations with resilient cloud architecture, isolated backups, and proactive risk prevention.',
   },
   {
     id: 'control',
     label: 'Control',
     icon: Lock,
-    summary: 'Maintain clear oversight across endpoints, identities, encryption standards, and evolving regulatory compliance.',
+    summary:
+      'Maintain clear oversight across endpoints, identities, encryption standards, and evolving compliance obligations.',
   },
 ];
 
@@ -38,7 +41,7 @@ export function WhoWeAreSection() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.who-reveal', {
+      gsap.from('.intro-reveal', {
         y: 26,
         opacity: 0,
         duration: 0.75,
@@ -61,110 +64,104 @@ export function WhoWeAreSection() {
     <section
       id="who-we-are"
       ref={sectionRef}
-      className="relative py-24 sm:py-32 bg-[#050A18] border-t border-white/[0.06] overflow-hidden"
+      className="relative py-24 sm:py-32 bg-[#F8FAFC] text-[#040816] border-t border-slate-200 overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 right-[-10%] w-[520px] h-[520px] rounded-full opacity-20 blur-3xl pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(34,211,238,0.32) 0%, rgba(59,130,246,0.18) 45%, transparent 72%)',
-        }}
-      />
+      <div aria-hidden="true" className="absolute inset-0 bg-light-grid pointer-events-none" />
 
-      <div className="relative max-w-[1280px] mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Editorial Corporate Narrative */}
-          <div className="lg:col-span-7 space-y-6">
-            <p className="who-reveal font-mono text-xs tracking-[0.16em] uppercase text-[#22D3EE]">
-              {WHO_WE_ARE_CONTENT.sectionLabel}
+      <div className="relative max-w-[1280px] mx-auto px-6 space-y-14">
+        {/* Oversized Editorial Headline */}
+        <div className="max-w-5xl space-y-5">
+          <p className="intro-reveal font-mono text-xs tracking-[0.16em] uppercase text-[#0284C7]">
+            {WHO_WE_ARE_CONTENT.sectionLabel}
+          </p>
+          <h2 className="intro-reveal font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold text-[#040816] tracking-tight leading-[0.98] text-balance">
+            THE FUTURE IS DIGITAL.{' '}
+            <span className="text-[#0284C7]">SECURITY IS ESSENTIAL.</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Editorial Prose Column */}
+          <div className="lg:col-span-6 space-y-5">
+            <p className="intro-reveal text-lg sm:text-xl font-medium text-slate-900 leading-relaxed">
+              {WHO_WE_ARE_CONTENT.leadParagraph}
             </p>
-            <h2 className="who-reveal font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.05] text-balance">
-              {WHO_WE_ARE_CONTENT.heading}
-            </h2>
 
-            <div className="space-y-4 pt-2">
-              {WHO_WE_ARE_CONTENT.paragraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className={`who-reveal text-base leading-relaxed ${
-                    idx === WHO_WE_ARE_CONTENT.paragraphs.length - 1
-                      ? 'text-slate-200 font-medium'
-                      : 'text-slate-300/90'
-                  }`}
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+            {WHO_WE_ARE_CONTENT.paragraphs.map((paragraph, idx) => (
+              <p key={idx} className="intro-reveal text-base text-slate-600 leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
 
-            <div className="who-reveal pt-3 flex flex-wrap items-center gap-4">
+            <div className="intro-reveal pt-3 flex flex-wrap items-center gap-6">
+              <Link
+                to="/main-services"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#040816] text-white text-sm font-semibold hover:bg-[#0E1933] transition-colors"
+              >
+                <span>Explore Cybersecurity Solutions</span>
+                <ArrowRight className="w-4 h-4 text-[#22D3EE]" />
+              </Link>
               <Link
                 to="/about-us"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#22D3EE] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0284C7] hover:text-[#040816] transition-colors"
               >
-                <span>Explore Mission, Vision &amp; Focus</span>
+                <span>Mission &amp; Vision</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
 
-          {/* Right Column: Animated Digital Security Vector & Interactive Pillars */}
-          <div className="lg:col-span-5 who-reveal">
-            <div className="rounded-2xl border border-cyan-500/20 bg-[#091124]/90 p-6 sm:p-8 space-y-6 shadow-[0_24px_60px_rgba(3,7,18,0.65)]">
-              {/* Animated Digital Security Vector Graphic */}
-              <div className="relative flex items-center justify-center py-2">
+          {/* Interactive Dark Security Contrast Panel */}
+          <div className="lg:col-span-6 intro-reveal">
+            <div className="rounded-2xl bg-[#040816] text-white p-6 sm:p-8 space-y-6 border border-slate-800 shadow-[0_24px_64px_rgba(4,8,22,0.18)]">
+              <div className="flex items-center justify-center py-2">
                 <svg
-                  viewBox="0 0 360 220"
-                  className="w-full max-w-[340px] h-auto"
+                  viewBox="0 0 380 220"
+                  className="w-full max-w-[360px] h-auto"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-label="Strategic Digital Protection Diagram"
                 >
                   <defs>
-                    <linearGradient id="who-arc" x1="40" y1="30" x2="320" y2="190" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="who-bright-arc" x1="40" y1="30" x2="340" y2="190" gradientUnits="userSpaceOnUse">
                       <stop offset="0%" stopColor="#22D3EE" />
                       <stop offset="55%" stopColor="#3B82F6" />
-                      <stop offset="100%" stopColor="#7C3AED" />
+                      <stop offset="100%" stopColor="#8B5CF6" />
                     </linearGradient>
                   </defs>
-                  {/* Concentric Security Rings */}
-                  <circle cx="180" cy="110" r="88" stroke="#22D3EE" strokeOpacity="0.18" strokeDasharray="4 6" />
-                  <circle cx="180" cy="110" r="62" stroke="#3B82F6" strokeOpacity="0.3" />
-                  {/* Encrypted Flow Vectors */}
+                  <circle cx="190" cy="110" r="88" stroke="#22D3EE" strokeOpacity="0.22" strokeDasharray="4 6" />
+                  <circle cx="190" cy="110" r="62" stroke="#8B5CF6" strokeOpacity="0.35" />
                   <path
-                    d="M36 110H126M234 110H324"
-                    stroke="url(#who-arc)"
-                    strokeWidth="1.6"
+                    d="M36 110H136M244 110H344"
+                    stroke="url(#who-bright-arc)"
+                    strokeWidth="1.8"
                     strokeDasharray="4 4"
                     className="animate-data-flow"
                   />
                   <path
-                    d="M72 52L134 86M288 52L226 86M72 168L134 134M288 168L226 134"
+                    d="M78 50L142 84M302 50L238 84M78 170L142 136M302 170L238 136"
                     stroke="#3B82F6"
                     strokeOpacity="0.45"
-                    strokeWidth="1.3"
+                    strokeWidth="1.4"
                   />
-                  {/* Outer Nodes */}
                   {[
                     [36, 110, '#22D3EE'],
-                    [324, 110, '#7C3AED'],
-                    [72, 52, '#3B82F6'],
-                    [288, 52, '#22D3EE'],
-                    [72, 168, '#7C3AED'],
-                    [288, 168, '#3B82F6'],
+                    [344, 110, '#8B5CF6'],
+                    [78, 50, '#3B82F6'],
+                    [302, 50, '#22D3EE'],
+                    [78, 170, '#8B5CF6'],
+                    [302, 170, '#3B82F6'],
                   ].map(([cx, cy, fill], i) => (
                     <circle key={i} cx={cx as number} cy={cy as number} r="5" fill={fill as string} />
                   ))}
-                  {/* Central Shield Crest */}
                   <path
-                    d="M180 62L222 79V114C222 141 204 163 180 174C156 163 138 141 138 114V79L180 62Z"
-                    fill="#0E1933"
-                    stroke="url(#who-arc)"
-                    strokeWidth="2.2"
+                    d="M190 60L234 78V115C234 143 215 166 190 177C165 166 146 143 146 115V78L190 60Z"
+                    fill="#091124"
+                    stroke="url(#who-bright-arc)"
+                    strokeWidth="2.4"
                   />
                   <path
-                    d="M167 112L176 121L195 101"
+                    d="M177 113L186 122L206 101"
                     stroke="#22D3EE"
                     strokeWidth="2.8"
                     strokeLinecap="round"
@@ -173,7 +170,6 @@ export function WhoWeAreSection() {
                 </svg>
               </div>
 
-              {/* Interactive Pillars Tabs */}
               <div className="space-y-4">
                 <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Core cybersecurity outcomes">
                   {CORE_PILLARS.map((pillar) => {
@@ -188,8 +184,8 @@ export function WhoWeAreSection() {
                         onClick={() => setActivePillar(pillar.id)}
                         className={`flex flex-col items-center gap-1.5 py-3 px-2 rounded-xl border text-xs font-semibold transition-all ${
                           isSelected
-                            ? 'border-[#22D3EE]/60 bg-[#22D3EE]/12 text-white'
-                            : 'border-white/10 bg-[#050A18]/70 text-slate-400 hover:text-white hover:border-white/20'
+                            ? 'border-[#22D3EE]/70 bg-[#0E1933] text-white'
+                            : 'border-white/10 bg-[#091124] text-slate-400 hover:text-white'
                         }`}
                       >
                         <Icon className={`w-4 h-4 ${isSelected ? 'text-[#22D3EE]' : 'text-slate-400'}`} />
@@ -199,7 +195,7 @@ export function WhoWeAreSection() {
                   })}
                 </div>
 
-                <div className="p-4 rounded-xl border border-white/10 bg-[#050A18]/85 text-sm text-slate-300 leading-relaxed min-h-[84px]">
+                <div className="p-4 rounded-xl border border-white/10 bg-[#091124] text-sm text-slate-300 leading-relaxed min-h-[78px]">
                   {selected.summary}
                 </div>
               </div>

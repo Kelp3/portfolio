@@ -13,6 +13,7 @@ import { HomePage } from './pages/HomePage';
 import { MainServicesPage } from './pages/MainServicesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { TermsOfServicePage } from './pages/TermsOfServicePage';
 import { WhoWeArePage } from './pages/WhoWeArePage';
 
@@ -50,9 +51,10 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
           <Route path="/who-we-are" element={<WhoWeArePage />} />
+          <Route path="/about-us" element={<AboutUsPage />} />
           <Route path="/main-services" element={<MainServicesPage />} />
           <Route path="/cloud-services" element={<CloudServicesPage />} />
-          <Route path="/about-us" element={<AboutUsPage />} />
+          <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
@@ -73,7 +75,7 @@ export default function App() {
     <ErrorBoundary>
       <BrowserRouter>
         <ScrollManager />
-        <div className="min-h-screen flex flex-col bg-[#030712] text-[#F1F5F9]">
+        <div className="min-h-screen flex flex-col bg-[#02040A] text-[#F8FAFC]">
           <Navbar />
           <AnimatedRoutes />
           <Footer />
