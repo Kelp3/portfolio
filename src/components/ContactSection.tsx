@@ -1,34 +1,68 @@
-import { AlertCircle, CheckCircle2, Github, Linkedin, Mail, MessageSquare, Send } from 'lucide-react';
-import React, { useState } from 'react';
-import { usePortfolio } from '../context/PortfolioContext';
-import { submitContactMessage } from '../lib/portfolioService';
-import { FIELD_LIMITS } from '../types/portfolio';
+import { AlertCircle, Building2, CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { NETIUM_BRAND } from '../data/netiumData';
+import { submitContactMessage } from '../lib/contactService';
+import { CONTACT_LIMITS } from '../types/contact';
 import { MagneticButton } from './MagneticButton';
 
-export function ContactSection({ compact = false }: { compact?: boolean }) {
-  const { profile } = usePortfolio();
+export function ContactSection({
+  compact = false,
+  initialSubject = '',
+}: {
+  compact?: boolean;
+  initialSubject?: string;
+}) {
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
-  const [subject, setSubject] = useState('');
+  const [subject, setSubject] = useState(initialSubject);
   const [message, setMessage] = useState('');
+  // Hidden honeypot input for automated spam mitigation
+  const [honeypot, setHoneypot] = useState('');
+  const mountedAtRef = useRef<number>(Date.now());
+  const cooldownUntilRef = useRef<number>(0);
+
   const [submitting, setSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
     type: 'success' | 'error';
     text: string;
   } | null>(null);
 
-  const validate = (): string | null => {
-    if (senderName.trim().length < 2 || senderName.trim().length > FIELD_LIMITS.CONTACT_NAME_MAX) {
-      return `Please enter your name (2–${FIELD_LIMITS.CONTACT_NAME_MAX} characters).`;
+  useEffect(() => {
+    if (initialSubject) {
+      setSubject(initialSubject);
     }
-    if (!FIELD_LIMITS.EMAIL_PATTERN.test(senderEmail.trim())) {
+  }, [initialSubject]);
+
+  const validate = (): string | null => {
+    if (honeypot.trim().length > 0) {
+      return 'Submission could not be verified. Please refresh and try again.';
+    }
+    if (Date.now() - mountedAtRef.current < 1500) {
+      return 'Please take a moment to review your details before submitting.';
+    }
+    if (Date.now() < cooldownUntilRef.current) {
+      return 'Please wait a few seconds before sending another inquiry.';
+    }
+    if (
+      senderName.trim().length < CONTACT_LIMITS.NAME_MIN ||
+      senderName.trim().length > CONTACT_LIMITS.NAME_MAX
+    ) {
+      return `Please enter your full name (${CONTACT_LIMITS.NAME_MIN}–${CONTACT_LIMITS.NAME_MAX} characters).`;
+    }
+    if (!CONTACT_LIMITS.EMAIL_PATTERN.test(senderEmail.trim())) {
       return 'Please enter a valid email address.';
     }
-    if (subject.trim().length < 2 || subject.trim().length > FIELD_LIMITS.CONTACT_SUBJECT_MAX) {
-      return `Please enter a subject (2–${FIELD_LIMITS.CONTACT_SUBJECT_MAX} characters).`;
+    if (
+      subject.trim().length < CONTACT_LIMITS.SUBJECT_MIN ||
+      subject.trim().length > CONTACT_LIMITS.SUBJECT_MAX
+    ) {
+      return `Please enter a subject (${CONTACT_LIMITS.SUBJECT_MIN}–${CONTACT_LIMITS.SUBJECT_MAX} characters).`;
     }
-    if (message.trim().length < 10 || message.trim().length > FIELD_LIMITS.CONTACT_MESSAGE_MAX) {
-      return `Please write a message between 10 and ${FIELD_LIMITS.CONTACT_MESSAGE_MAX} characters.`;
+    if (
+      message.trim().length < CONTACT_LIMITS.MESSAGE_MIN ||
+      message.trim().length > CONTACT_LIMITS.MESSAGE_MAX
+    ) {
+      return `Please write a message between ${CONTACT_LIMITS.MESSAGE_MIN} and ${CONTACT_LIMITS.MESSAGE_MAX} characters.`;
     }
     return null;
   };
@@ -50,9 +84,10 @@ export function ContactSection({ compact = false }: { compact?: boolean }) {
         subject: subject.trim(),
         message: message.trim(),
       });
+      cooldownUntilRef.current = Date.now() + 15_000;
       setStatusMessage({
         type: 'success',
-        text: 'Message received securely. Gideon will review your note and get back to you soon.',
+        text: 'Your inquiry has been received securely. Our advisory team at Netium Technologies Limited will respond shortly.',
       });
       setSenderName('');
       setSenderEmail('');
@@ -61,157 +96,140 @@ export function ContactSection({ compact = false }: { compact?: boolean }) {
     } catch {
       setStatusMessage({
         type: 'error',
-        text: 'Unable to send your message right now. Please try again in a moment.',
+        text: 'Unable to send your message right now. You may also reach us directly at info@netiumtechnologies.com.',
       });
     } finally {
       setSubmitting(false);
     }
   };
 
-  const hasDirectChannels =
-    Boolean(profile.contactEmail) ||
-    Boolean(profile.linkedinUrl) ||
-    Boolean(profile.githubUrl) ||
-    Boolean(profile.whatsappUrl);
-
   return (
     <section
       id="contact"
-      className={`relative overflow-hidden bg-[#06060D] ${
-        compact ? 'py-24 sm:py-32 border-t border-white/[0.08]' : 'py-16 sm:py-24'
+      className={`relative overflow-hidden bg-[#050A18] ${
+        compact ? 'py-24 sm:py-32 border-t border-white/[0.06]' : 'py-16 sm:py-24'
       }`}
     >
-      {/* Animated Organic Gradient Backdrop */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
-          className="absolute -bottom-32 right-[-8%] w-[620px] h-[620px] rounded-full opacity-25 blur-3xl animate-organic-drift"
+          className="absolute -bottom-32 right-[-8%] w-[580px] h-[580px] rounded-full opacity-20 blur-3xl animate-atmospheric-float"
           style={{
             background:
-              'radial-gradient(circle, rgba(255,93,34,0.42) 0%, rgba(139,92,246,0.28) 45%, transparent 72%)',
+              'radial-gradient(circle, rgba(34,211,238,0.34) 0%, rgba(59,130,246,0.2) 45%, transparent 72%)',
           }}
         />
         <div
-          className="absolute top-12 -left-24 w-[420px] h-[420px] rounded-full opacity-20 blur-3xl"
+          className="absolute top-12 -left-24 w-[420px] h-[420px] rounded-full opacity-15 blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, rgba(0,229,255,0.32) 0%, rgba(200,255,41,0.12) 50%, transparent 72%)',
+              'radial-gradient(circle, rgba(124,58,237,0.32) 0%, rgba(34,211,238,0.12) 50%, transparent 72%)',
           }}
         />
       </div>
 
       <div className="relative max-w-[1280px] mx-auto px-6 space-y-14">
-        {/* Oversized Creative Outro Headline */}
-        <div className="max-w-5xl space-y-4">
-          <p className="font-mono text-xs tracking-wider text-[#C8FF29]">05. Contact</p>
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-[4.5rem] font-extrabold text-white tracking-tight leading-[0.98] text-balance">
-            LET&apos;S BUILD SOMETHING{' '}
-            <span className="text-[#FF5D22]">EXTRAORDINARY.</span>
+        <div className="max-w-4xl space-y-4">
+          <p className="font-mono text-xs tracking-[0.16em] uppercase text-[#22D3EE]">
+            05 · Contact Us
+          </p>
+          <h2 className="font-display text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.03] text-balance">
+            LET&apos;S SECURE YOUR{' '}
+            <span className="text-[#22D3EE]">DIGITAL FUTURE.</span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Column: Direct Company Contact Information */}
           <div className="lg:col-span-5 space-y-6">
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Whether you have a full-stack product in mind, an engineering role to discuss, or a
-              technical challenge worth exploring together, send a direct message below.
+              Partner with Netium Technologies Limited for cybersecurity strategy, security audits,
+              staff awareness training, mobile device management, data encryption, or intelligent
+              cloud advisory.
             </p>
 
-            {hasDirectChannels ? (
-              <div className="space-y-3 pt-2">
-                {profile.contactEmail && (
-                  <a
-                    href={`mailto:${profile.contactEmail}`}
-                    className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#0C0C18] hover:border-[#FF5D22]/60 transition-colors"
-                  >
-                    <Mail className="w-5 h-5 text-[#FF5D22] shrink-0" />
-                    <div className="min-w-0">
-                      <p className="text-xs font-mono text-slate-400">Email</p>
-                      <p className="text-sm font-medium text-white truncate">
-                        {profile.contactEmail}
-                      </p>
-                    </div>
-                  </a>
-                )}
-
-                {profile.linkedinUrl && (
-                  <a
-                    href={profile.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#0C0C18] hover:border-[#8B5CF6]/60 transition-colors"
-                  >
-                    <Linkedin className="w-5 h-5 text-[#8B5CF6] shrink-0" />
-                    <div className="min-w-0">
-                      <p className="text-xs font-mono text-slate-400">LinkedIn</p>
-                      <p className="text-sm font-medium text-white truncate">
-                        Connect on LinkedIn
-                      </p>
-                    </div>
-                  </a>
-                )}
-
-                {profile.githubUrl && (
-                  <a
-                    href={profile.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#0C0C18] hover:border-[#00E5FF]/60 transition-colors"
-                  >
-                    <Github className="w-5 h-5 text-[#00E5FF] shrink-0" />
-                    <div className="min-w-0">
-                      <p className="text-xs font-mono text-slate-400">GitHub</p>
-                      <p className="text-sm font-medium text-white truncate">
-                        Explore repositories
-                      </p>
-                    </div>
-                  </a>
-                )}
-
-                {profile.whatsappUrl && (
-                  <a
-                    href={profile.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#0C0C18] hover:border-[#C8FF29]/60 transition-colors"
-                  >
-                    <MessageSquare className="w-5 h-5 text-[#C8FF29] shrink-0" />
-                    <div className="min-w-0">
-                      <p className="text-xs font-mono text-slate-400">WhatsApp</p>
-                      <p className="text-sm font-medium text-white truncate">
-                        Message on WhatsApp
-                      </p>
-                    </div>
-                  </a>
-                )}
+            <div className="space-y-3 pt-2">
+              <div className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#091124]">
+                <Building2 className="w-5 h-5 text-[#22D3EE] shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-slate-400">Company</p>
+                  <p className="text-sm font-semibold text-white">
+                    {NETIUM_BRAND.contact.company}
+                  </p>
+                </div>
               </div>
-            ) : (
-              <div className="p-5 rounded-xl border border-white/10 bg-[#0C0C18] text-sm text-slate-400 leading-relaxed">
-                Submissions are stored securely for Gideon Katwa. Direct email and social links can
-                be configured anytime from the Studio Admin.
+
+              <a
+                href={`mailto:${NETIUM_BRAND.contact.email}`}
+                className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#091124] hover:border-[#22D3EE]/60 transition-colors"
+              >
+                <Mail className="w-5 h-5 text-[#22D3EE] shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-slate-400">Email</p>
+                  <p className="text-sm font-semibold text-white truncate">
+                    {NETIUM_BRAND.contact.email}
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={`tel:${NETIUM_BRAND.contact.phone}`}
+                className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#091124] hover:border-[#3B82F6]/60 transition-colors"
+              >
+                <Phone className="w-5 h-5 text-[#60A5FA] shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-slate-400">Phone</p>
+                  <p className="text-sm font-semibold text-white tabular-nums">
+                    {NETIUM_BRAND.contact.phone}
+                  </p>
+                </div>
+              </a>
+
+              <div className="flex items-center gap-3.5 p-4 rounded-xl border border-white/10 bg-[#091124]">
+                <MapPin className="w-5 h-5 text-[#A78BFA] shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-slate-400">Location</p>
+                  <p className="text-sm font-semibold text-white">
+                    {NETIUM_BRAND.contact.location}
+                  </p>
+                </div>
               </div>
-            )}
+            </div>
           </div>
 
+          {/* Right Column: Validated Inquiry Form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="p-6 sm:p-9 rounded-2xl border border-white/15 bg-[#0C0C18] space-y-5"
+              className="p-6 sm:p-9 rounded-2xl border border-cyan-500/20 bg-[#091124] space-y-5 shadow-[0_24px_60px_rgba(3,7,18,0.6)]"
             >
+              {/* Offscreen Honeypot */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="company-website">Leave this field empty</label>
+                <input
+                  id="company-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <label htmlFor="contact-name" className="block text-xs font-mono text-slate-300">
-                    Your Name
+                    Full Name
                   </label>
                   <input
                     id="contact-name"
                     type="text"
                     required
-                    maxLength={FIELD_LIMITS.CONTACT_NAME_MAX}
+                    maxLength={CONTACT_LIMITS.NAME_MAX}
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="Alex Morgan"
-                    className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#06060D] text-sm text-white placeholder:text-slate-600 focus:border-[#C8FF29] focus:outline-none transition-colors"
+                    placeholder="Your full name"
+                    className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#030712] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -223,11 +241,11 @@ export function ContactSection({ compact = false }: { compact?: boolean }) {
                     id="contact-email"
                     type="email"
                     required
-                    maxLength={FIELD_LIMITS.CONTACT_EMAIL_MAX}
+                    maxLength={CONTACT_LIMITS.EMAIL_MAX}
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
-                    placeholder="alex@company.com"
-                    className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#06060D] text-sm text-white placeholder:text-slate-600 focus:border-[#C8FF29] focus:outline-none transition-colors"
+                    placeholder="name@organisation.com"
+                    className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#030712] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -240,11 +258,11 @@ export function ContactSection({ compact = false }: { compact?: boolean }) {
                   id="contact-subject"
                   type="text"
                   required
-                  maxLength={FIELD_LIMITS.CONTACT_SUBJECT_MAX}
+                  maxLength={CONTACT_LIMITS.SUBJECT_MAX}
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Project collaboration or engineering opportunity"
-                  className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#06060D] text-sm text-white placeholder:text-slate-600 focus:border-[#C8FF29] focus:outline-none transition-colors"
+                  placeholder="Security assessment, cloud advisory, or awareness training"
+                  className="w-full h-11 px-4 rounded-lg border border-white/10 bg-[#030712] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors"
                 />
               </div>
 
@@ -256,11 +274,11 @@ export function ContactSection({ compact = false }: { compact?: boolean }) {
                   id="contact-message"
                   required
                   rows={5}
-                  maxLength={FIELD_LIMITS.CONTACT_MESSAGE_MAX}
+                  maxLength={CONTACT_LIMITS.MESSAGE_MAX}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about what you are building, timeline, or how we can collaborate..."
-                  className="w-full p-4 rounded-lg border border-white/10 bg-[#06060D] text-sm text-white placeholder:text-slate-600 focus:border-[#C8FF29] focus:outline-none transition-colors resize-y"
+                  placeholder="Share your organisation's goals, security priorities, or cloud questions..."
+                  className="w-full p-4 rounded-lg border border-white/10 bg-[#030712] text-sm text-white placeholder:text-slate-600 focus:border-[#22D3EE] focus:outline-none transition-colors resize-y"
                 />
               </div>
 
@@ -269,12 +287,12 @@ export function ContactSection({ compact = false }: { compact?: boolean }) {
                   role="status"
                   className={`flex items-start gap-3 p-4 rounded-xl border text-sm ${
                     statusMessage.type === 'success'
-                      ? 'border-[#C8FF29]/40 bg-[#C8FF29]/10 text-[#E9FF99]'
+                      ? 'border-[#22D3EE]/40 bg-[#22D3EE]/10 text-cyan-100'
                       : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
                   }`}
                 >
                   {statusMessage.type === 'success' ? (
-                    <CheckCircle2 className="w-5 h-5 text-[#C8FF29] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-[#22D3EE] shrink-0 mt-0.5" />
                   ) : (
                     <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                   )}
@@ -284,10 +302,10 @@ export function ContactSection({ compact = false }: { compact?: boolean }) {
 
               <MagneticButton
                 type="submit"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold text-[#06060D] bg-[#C8FF29] hover:bg-[#D9FF66] disabled:opacity-60 rounded-lg transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold tracking-wide text-[#030712] bg-[#22D3EE] hover:bg-[#38BDF8] disabled:opacity-60 rounded-lg transition-colors"
               >
                 <Send className="w-4 h-4" />
-                <span>{submitting ? 'Sending Message...' : 'Send Message'}</span>
+                <span>{submitting ? 'SENDING MESSAGE...' : 'SEND MESSAGE'}</span>
               </MagneticButton>
             </form>
           </div>

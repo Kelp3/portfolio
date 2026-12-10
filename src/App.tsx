@@ -4,15 +4,17 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { PortfolioProvider } from './context/PortfolioContext';
+import { testConnection } from './lib/firebase';
+import { AboutUsPage } from './pages/AboutUsPage';
 import { AdminPage } from './pages/AdminPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
-import { BlogPage } from './pages/BlogPage';
+import { CloudServicesPage } from './pages/CloudServicesPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
+import { MainServicesPage } from './pages/MainServicesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { ProjectsPage } from './pages/ProjectsPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsOfServicePage } from './pages/TermsOfServicePage';
+import { WhoWeArePage } from './pages/WhoWeArePage';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -39,21 +41,21 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
         className="flex-1"
       >
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-          <Route path="/journal" element={<BlogPage />} />
-          <Route path="/journal/:slug" element={<ArticleDetailPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<ArticleDetailPage />} />
+          <Route path="/who-we-are" element={<WhoWeArePage />} />
+          <Route path="/main-services" element={<MainServicesPage />} />
+          <Route path="/cloud-services" element={<CloudServicesPage />} />
+          <Route path="/about-us" element={<AboutUsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms-of-service" element={<TermsOfServicePage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
@@ -63,18 +65,20 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  useEffect(() => {
+    void testConnection();
+  }, []);
+
   return (
     <ErrorBoundary>
-      <PortfolioProvider>
-        <BrowserRouter>
-          <ScrollManager />
-          <div className="min-h-screen flex flex-col bg-[#06060D] text-[#F2F2FA]">
-            <Navbar />
-            <AnimatedRoutes />
-            <Footer />
-          </div>
-        </BrowserRouter>
-      </PortfolioProvider>
+      <BrowserRouter>
+        <ScrollManager />
+        <div className="min-h-screen flex flex-col bg-[#030712] text-[#F1F5F9]">
+          <Navbar />
+          <AnimatedRoutes />
+          <Footer />
+        </div>
+      </BrowserRouter>
     </ErrorBoundary>
   );
 }

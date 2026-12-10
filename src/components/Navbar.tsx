@@ -1,173 +1,147 @@
-import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { usePortfolio } from '../context/PortfolioContext';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { NETIUM_BRAND } from '../data/netiumData';
+import { NetiumLogo } from './NetiumLogo';
+
+const NAV_ITEMS = [
+  { label: 'Who We Are', to: '/who-we-are' },
+  { label: 'Main Services', to: '/main-services' },
+  { label: 'Cloud Services', to: '/cloud-services' },
+  { label: 'About Us', to: '/about-us' },
+  { label: 'Contact Us', to: '/contact' },
+];
 
 export function Navbar() {
-  const { profile } = usePortfolio();
+  const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
+  const [scrolled, setScrolled] = useState(false);
 
-  const handleAboutClick = () => {
+  useEffect(() => {
     setMobileOpen(false);
-    if (location.pathname === '/') {
-      document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/#about');
-    }
-  };
+  }, [pathname]);
 
-  const isHomeActive = location.pathname === '/' && location.hash !== '#about';
-  const isAboutActive = location.pathname === '/' && location.hash === '#about';
-  const isProjectsActive = location.pathname.startsWith('/projects');
-  const isJournalActive =
-    location.pathname.startsWith('/blog') || location.pathname.startsWith('/journal');
-  const isContactActive = location.pathname === '/contact';
-
-  const navItems = [
-    { label: 'Home', to: '/', active: isHomeActive, onClick: () => setMobileOpen(false) },
-    { label: 'About', to: '/#about', active: isAboutActive, onClick: handleAboutClick, isButton: true },
-    { label: 'Projects', to: '/projects', active: isProjectsActive, onClick: () => setMobileOpen(false) },
-    { label: 'Journal', to: '/journal', active: isJournalActive, onClick: () => setMobileOpen(false) },
-    { label: 'Contact', to: '/contact', active: isContactActive, onClick: () => setMobileOpen(false) },
-  ];
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <>
-      <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#06060D]/90">
-        <div className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#030712]/95 border-b border-cyan-500/20 shadow-[0_8px_32px_rgba(3,7,18,0.65)]'
+          : 'bg-transparent border-b border-white/[0.06]'
+      }`}
+    >
+      <div className="max-w-[1280px] mx-auto px-6 h-[74px] flex items-center justify-between gap-4">
+        {/* Zone 1: Brand Identity */}
+        <Link
+          to="/"
+          className="inline-flex items-center gap-3 group whitespace-nowrap shrink-0"
+          aria-label={`${NETIUM_BRAND.companyName} Home`}
+        >
+          <NetiumLogo size={38} className="transition-transform duration-300 group-hover:scale-105" />
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-sm sm:text-[15px] font-bold tracking-wide text-white group-hover:text-[#22D3EE] transition-colors">
+              {NETIUM_BRAND.companyName}
+            </span>
+            <span className="font-mono text-[10px] tracking-[0.14em] text-cyan-400/80 hidden sm:block mt-1">
+              CYBERSECURITY · CLOUD ADVISORY
+            </span>
+          </div>
+        </Link>
+
+        {/* Zone 2: Desktop Navigation */}
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
+          {NAV_ITEMS.map((item) => {
+            const active = pathname === item.to;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  active ? 'text-[#22D3EE]' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="netium-nav-indicator"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#22D3EE] via-[#3B82F6] to-[#7C3AED]"
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Single Primary CTA + Mobile Toggle */}
+        <div className="flex items-center gap-3 shrink-0">
           <Link
-            to="/"
-            onClick={() => setMobileOpen(false)}
-            className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
+            to="/contact"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tracking-wide text-[#030712] bg-[#22D3EE] hover:bg-[#38BDF8] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
-            {profile.fullName}
+            <span>Talk to Experts</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
 
-          {/* Zone 2: Animated Nav Links (Home, About, Projects, Journal, Contact) */}
-          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
-            {navItems.map((item) =>
-              item.isButton ? (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={item.onClick}
-                  className={`relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    item.active ? 'text-white' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                  {item.active && (
-                    <motion.span
-                      layoutId="nav-active-bar"
-                      className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#C8FF29]"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    />
-                  )}
-                </button>
-              ) : (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  onClick={item.onClick}
-                  className={`relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    item.active ? 'text-white' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                  {item.active && (
-                    <motion.span
-                      layoutId="nav-active-bar"
-                      className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#C8FF29]"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    />
-                  )}
-                </Link>
-              )
-            )}
-          </nav>
-
-          {/* Zone 3: Single Primary Action */}
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              to="/contact"
-              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#06060D] bg-[#C8FF29] hover:bg-[#D9FF66] rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-
-            <button
-              type="button"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/15 text-white hover:border-[#C8FF29]/60 transition-colors"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="lg:hidden p-2 rounded-lg border border-white/10 text-slate-200 hover:text-white hover:border-cyan-400/40 transition-colors"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
-      </header>
+      </div>
 
-      {/* Fullscreen Animated Mobile Navigation Overlay */}
+      {/* Responsive Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 top-16 z-30 md:hidden bg-[#06060D] border-t border-white/10 px-6 py-10 flex flex-col justify-between overflow-y-auto"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22 }}
+            className="lg:hidden overflow-hidden border-t border-cyan-500/15 bg-[#050A18]"
           >
-            <nav aria-label="Mobile Navigation" className="space-y-4">
-              {navItems.map((item, idx) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * idx, duration: 0.3 }}
-                >
-                  {item.isButton ? (
-                    <button
-                      type="button"
-                      onClick={item.onClick}
-                      className="w-full text-left font-display text-4xl font-bold text-white hover:text-[#C8FF29] transition-colors py-2 flex items-baseline justify-between"
-                    >
-                      <span>{item.label}</span>
-                      <span className="font-mono text-xs text-slate-500">0{idx + 1}</span>
-                    </button>
-                  ) : (
-                    <Link
-                      to={item.to}
-                      onClick={item.onClick}
-                      className="w-full font-display text-4xl font-bold text-white hover:text-[#C8FF29] transition-colors py-2 flex items-baseline justify-between"
-                    >
-                      <span>{item.label}</span>
-                      <span className="font-mono text-xs text-slate-500">0{idx + 1}</span>
-                    </Link>
-                  )}
-                </motion.div>
-              ))}
-            </nav>
-
-            <div className="pt-8 border-t border-white/10 space-y-4">
-              <p className="text-sm text-slate-400">{profile.professionalTitle}</p>
+            <nav aria-label="Mobile navigation" className="max-w-[1280px] mx-auto px-6 py-5 flex flex-col gap-2">
+              {NAV_ITEMS.map((item) => {
+                const active = pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={`py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
+                      active
+                        ? 'text-[#22D3EE] bg-cyan-500/10 border border-cyan-500/25'
+                        : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
               <Link
                 to="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex w-full items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#06060D] bg-[#C8FF29] rounded-lg"
+                className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#030712] bg-[#22D3EE] hover:bg-[#38BDF8] rounded-lg transition-colors"
               >
-                <span>Start a Conversation</span>
+                <span>Talk to Our Experts</span>
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

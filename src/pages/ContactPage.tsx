@@ -1,20 +1,21 @@
+import { useSearchParams } from 'react-router-dom';
 import { ContactSection } from '../components/ContactSection';
-import { usePortfolio } from '../context/PortfolioContext';
+import { NETIUM_BRAND } from '../data/netiumData';
 import { usePageMeta } from '../utils/seo';
 
 export function ContactPage() {
-  const { profile } = usePortfolio();
+  const [searchParams] = useSearchParams();
+  const initialSubject = searchParams.get('subject') || '';
 
   usePageMeta({
-    title: `Contact — ${profile.fullName}`,
-    description:
-      'Get in touch with Gideon Katwa regarding software engineering roles, web development projects, or technical collaborations.',
+    title: 'Contact Us — Netium Technologies Limited',
+    description: `Contact ${NETIUM_BRAND.contact.company} at ${NETIUM_BRAND.contact.email} or ${NETIUM_BRAND.contact.phone} for cybersecurity and cloud advisory inquiries.`,
     path: '/contact',
   });
 
   return (
-    <main className="py-10 sm:py-14">
-      <ContactSection />
+    <main className="bg-[#030712]">
+      <ContactSection initialSubject={initialSubject} />
     </main>
   );
 }
