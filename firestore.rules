@@ -1,0 +1,245 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'kelpikl30@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidSlug(slug) {
+      return slug is string && slug.size() >= 2 && slug.size() <= 140 && slug.matches('^[a-z0-9-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 5 && email.size() <= 150 && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidStringList(listVal, maxItems) {
+      return listVal is list && listVal.size() <= maxItems && (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAboutSections(about) {
+      return about is map &&
+        about.keys().hasAll(['personalIntro', 'education', 'experience', 'careerGoals', 'philosophy', 'personalInterests']) &&
+        about.keys().hasOnly(['personalIntro', 'education', 'experience', 'careerGoals', 'philosophy', 'personalInterests']) &&
+        about.personalIntro is string && about.personalIntro.size() <= 1500 &&
+        about.education is string && about.education.size() <= 1500 &&
+        about.experience is string && about.experience.size() <= 1500 &&
+        about.careerGoals is string && about.careerGoals.size() <= 1500 &&
+        about.philosophy is string && about.philosophy.size() <= 1500 &&
+        about.personalInterests is string && about.personalInterests.size() <= 1500;
+    }
+
+    function isValidSiteProfile(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'fullName', 'professionalTitle', 'headline', 'introBio', 'interestsSummary',
+          'profileImageUrl', 'availabilityEnabled', 'availabilityLabel',
+          'cvDownloadUrl', 'contactEmail', 'githubUrl', 'linkedinUrl', 'whatsappUrl', 'locationLabel',
+          'aboutSections', 'skillCategories', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'fullName', 'professionalTitle', 'headline', 'introBio', 'interestsSummary',
+          'profileImageUrl', 'availabilityEnabled', 'availabilityLabel',
+          'cvDownloadUrl', 'contactEmail', 'githubUrl', 'linkedinUrl', 'whatsappUrl', 'locationLabel',
+          'aboutSections', 'skillCategories', 'updatedAt'
+        ]) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+        data.professionalTitle is string && data.professionalTitle.size() >= 2 && data.professionalTitle.size() <= 120 &&
+        data.headline is string && data.headline.size() >= 5 && data.headline.size() <= 180 &&
+        data.introBio is string && data.introBio.size() >= 10 && data.introBio.size() <= 800 &&
+        data.interestsSummary is string && data.interestsSummary.size() >= 5 && data.interestsSummary.size() <= 600 &&
+        data.profileImageUrl is string && data.profileImageUrl.size() <= 500 &&
+        data.availabilityEnabled is bool &&
+        data.availabilityLabel is string && data.availabilityLabel.size() <= 80 &&
+        data.cvDownloadUrl is string && data.cvDownloadUrl.size() <= 500 &&
+        data.contactEmail is string && data.contactEmail.size() <= 150 &&
+        data.githubUrl is string && data.githubUrl.size() <= 300 &&
+        data.linkedinUrl is string && data.linkedinUrl.size() <= 300 &&
+        data.whatsappUrl is string && data.whatsappUrl.size() <= 300 &&
+        data.locationLabel is string && data.locationLabel.size() <= 80 &&
+        isValidAboutSections(data.aboutSections) &&
+        data.skillCategories is list && data.skillCategories.size() <= 8 &&
+        (data.skillCategories.size() == 0 || data.skillCategories[0] is map) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidProject(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'slug', 'title', 'summary', 'category', 'technologies', 'features',
+          'screenshotUrl', 'githubUrl', 'liveUrl', 'isSampleTemplate',
+          'challenge', 'implementation', 'outcome', 'featured', 'published', 'sortOrder',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug', 'title', 'summary', 'category', 'technologies', 'features',
+          'screenshotUrl', 'githubUrl', 'liveUrl', 'isSampleTemplate',
+          'challenge', 'implementation', 'outcome', 'featured', 'published', 'sortOrder',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidSlug(data.slug) && data.slug.size() <= 120 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+        data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 360 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+        isValidStringList(data.technologies, 15) &&
+        isValidStringList(data.features, 12) &&
+        data.screenshotUrl is string && data.screenshotUrl.size() <= 500 &&
+        data.githubUrl is string && data.githubUrl.size() <= 300 &&
+        data.liveUrl is string && data.liveUrl.size() <= 300 &&
+        data.isSampleTemplate is bool &&
+        data.challenge is string && data.challenge.size() <= 2500 &&
+        data.implementation is string && data.implementation.size() <= 2500 &&
+        data.outcome is string && data.outcome.size() <= 2500 &&
+        data.featured is bool &&
+        data.published is bool &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidArticle(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'slug', 'title', 'excerpt', 'content', 'category', 'tags',
+          'coverImageUrl', 'featured', 'published', 'readingTimeMinutes',
+          'authorName', 'publishedDate', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug', 'title', 'excerpt', 'content', 'category', 'tags',
+          'coverImageUrl', 'featured', 'published', 'readingTimeMinutes',
+          'authorName', 'publishedDate', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidSlug(data.slug) &&
+        data.title is string && data.title.size() >= 4 && data.title.size() <= 160 &&
+        data.excerpt is string && data.excerpt.size() >= 10 && data.excerpt.size() <= 400 &&
+        data.content is string && data.content.size() >= 20 && data.content.size() <= 45000 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+        isValidStringList(data.tags, 10) &&
+        data.coverImageUrl is string && data.coverImageUrl.size() <= 500 &&
+        data.featured is bool &&
+        data.published is bool &&
+        data.readingTimeMinutes is number && data.readingTimeMinutes >= 1 && data.readingTimeMinutes <= 120 &&
+        data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80 &&
+        data.publishedDate is string && data.publishedDate.size() >= 4 && data.publishedDate.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidContactMessage(data) {
+      return data is map &&
+        data.keys().hasAll(['senderName', 'senderEmail', 'subject', 'message', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['senderName', 'senderEmail', 'subject', 'message', 'status', 'createdAt']) &&
+        data.senderName is string && data.senderName.size() >= 2 && data.senderName.size() <= 100 &&
+        isValidEmail(data.senderEmail) &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160 &&
+        data.message is string && data.message.size() >= 10 && data.message.size() <= 4000 &&
+        data.status in ['unread', 'read', 'replied', 'archived'] &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Startup connection test document
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admin allowlist (read own record only; managed via Firebase Console / provisioning)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Portfolio Site Configuration (/siteConfig/profile)
+    match /siteConfig/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if isAdmin();
+      allow create: if isValidId(docId) && isAdmin() && isValidSiteProfile(incoming());
+      allow update: if isValidId(docId) && isAdmin() && isValidSiteProfile(incoming());
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    // Projects Portfolio
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isValidId(projectId) && isAdmin() && isValidProject(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(projectId) && isAdmin() && isValidProject(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'title', 'summary', 'category', 'technologies', 'features',
+          'screenshotUrl', 'githubUrl', 'liveUrl', 'isSampleTemplate',
+          'challenge', 'implementation', 'outcome', 'featured', 'published', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    // Technical Blog Articles
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isValidId(articleId) && isAdmin() && isValidArticle(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(articleId) && isAdmin() && isValidArticle(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'title', 'excerpt', 'content', 'category', 'tags',
+          'coverImageUrl', 'featured', 'published', 'readingTimeMinutes',
+          'authorName', 'publishedDate', 'updatedAt'
+        ]);
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    // Contact Messages (PII Isolated: Public create-only with strict validation; Admin read/manage)
+    match /contactMessages/{messageId} {
+      allow get: if isValidId(messageId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(messageId) &&
+        isValidContactMessage(incoming()) &&
+        incoming().status == 'unread' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(messageId) && isAdmin() &&
+        isValidContactMessage(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().senderName == existing().senderName &&
+        incoming().senderEmail == existing().senderEmail &&
+        incoming().subject == existing().subject &&
+        incoming().message == existing().message &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+  }
+}

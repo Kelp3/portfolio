@@ -1,0 +1,412 @@
+{
+  "entities": {
+    "SiteProfile": {
+      "title": "SiteProfile",
+      "description": "Editable portfolio profile, biography, skills, and social configuration for Gideon Katwa.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Developer display name."
+        },
+        "professionalTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Primary professional title."
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 180,
+          "description": "Hero headline statement."
+        },
+        "introBio": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800,
+          "description": "Short hero introduction paragraph."
+        },
+        "interestsSummary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600,
+          "description": "Summary of software development interests."
+        },
+        "profileImageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "URL or local asset path for the developer portrait."
+        },
+        "availabilityEnabled": {
+          "type": "boolean",
+          "description": "Whether the live availability indicator is shown."
+        },
+        "availabilityLabel": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Text label for availability status."
+        },
+        "cvDownloadUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional URL for downloadable CV PDF."
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Optional public contact email address."
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional GitHub profile URL."
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional LinkedIn profile URL."
+        },
+        "whatsappUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional WhatsApp contact link."
+        },
+        "locationLabel": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional location or timezone label."
+        },
+        "aboutSections": {
+          "type": "object",
+          "description": "Structured biography sections (personalIntro, education, experience, careerGoals, philosophy, personalInterests)."
+        },
+        "skillCategories": {
+          "type": "array",
+          "description": "Categorized technical skill groups."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "fullName",
+        "professionalTitle",
+        "headline",
+        "introBio",
+        "interestsSummary",
+        "availabilityEnabled",
+        "availabilityLabel",
+        "aboutSections",
+        "skillCategories",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project showcase item with architecture details, stack tags, and case study breakdown.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe unique project slug."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Project display title."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 360,
+          "description": "Short description shown on project cards."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Primary project category."
+        },
+        "technologies": {
+          "type": "array",
+          "description": "List of technologies used (max 15)."
+        },
+        "features": {
+          "type": "array",
+          "description": "Key project features (max 12)."
+        },
+        "screenshotUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Preview screenshot URL or local asset path."
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional GitHub repository URL."
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional live demonstration URL."
+        },
+        "isSampleTemplate": {
+          "type": "boolean",
+          "description": "Marks placeholder template projects awaiting real project links."
+        },
+        "challenge": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "Problem statement and engineering constraints."
+        },
+        "implementation": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "Architecture and implementation details."
+        },
+        "outcome": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "Results, learnings, and outcomes."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the project is highlighted on the homepage."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Controls public visibility."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric ordering priority."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "summary",
+        "category",
+        "technologies",
+        "features",
+        "screenshotUrl",
+        "githubUrl",
+        "liveUrl",
+        "isSampleTemplate",
+        "challenge",
+        "implementation",
+        "outcome",
+        "featured",
+        "published",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Technical blog article written in Markdown with syntax-highlighted code blocks.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "SEO-friendly article URL slug."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 160,
+          "description": "Article headline."
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400,
+          "description": "Short summary for cards and meta description."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 45000,
+          "description": "Full Markdown article body."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Technical topic category."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Article topic tags (max 10)."
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional cover image path or URL."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Highlights article as featured."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Controls public visibility vs draft."
+        },
+        "readingTimeMinutes": {
+          "type": "number",
+          "description": "Estimated reading time in minutes."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Article author display name."
+        },
+        "publishedDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Human-readable ISO publication date (YYYY-MM-DD)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "excerpt",
+        "content",
+        "category",
+        "tags",
+        "coverImageUrl",
+        "featured",
+        "published",
+        "readingTimeMinutes",
+        "authorName",
+        "publishedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor contact inquiry stored securely for admin review.",
+      "type": "object",
+      "properties": {
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Visitor full name."
+        },
+        "senderEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 150,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Visitor reply email address."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Message subject line."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000,
+          "description": "Inquiry message body."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read", "replied", "archived"],
+          "description": "Admin triage status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp."
+        }
+      },
+      "required": [
+        "senderName",
+        "senderEmail",
+        "subject",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Verified administrator access marker.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Admin email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Administrator role."
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{docId}": {
+      "schema": { "$ref": "#/entities/SiteProfile" },
+      "description": "Publicly readable, admin-editable portfolio configuration and profile data."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio project showcase entries."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Technical blog articles."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private visitor contact messages readable only by admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin allowlist records."
+    }
+  }
+}
